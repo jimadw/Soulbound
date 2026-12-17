@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Soulbound Emblem">
+  <defs>
+    <radialGradient id="sb-bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#221710"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <radialGradient id="sb-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0823d" stop-opacity="0.48"/>
+      <stop offset="58%" stop-color="#c86d2d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a0908" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sb-ember" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2b866"/>
+      <stop offset="48%" stop-color="#e0823d"/>
+      <stop offset="100%" stop-color="#9e4314"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#sb-bg)" stroke="#c59b46" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="24" fill="url(#sb-halo)"/>
+  <!-- Bold Darksign Eclipse Ring -->
+  <circle cx="32" cy="32" r="17.5" fill="none" stroke="url(#sb-ember)" stroke-width="4.2"/>
+  <circle cx="32" cy="32" r="14" fill="#0a0908" stroke="#c59b46" stroke-width="1.1" stroke-opacity="0.55"/>
+  <!-- Bold Coiled Sword Silhouette -->
+  <path d="M32 9 L35.2 21 L33.6 38 L32 54 L30.4 38 L28.8 21 Z" fill="#ede6da"/>
+  <path d="M21.5 23.5 Q32 20.5 42.5 23.5 L40.5 26.8 Q32 24.4 23.5 26.8 Z" fill="#c59b46"/>
+  <path d="M22.5 49 Q32 44.5 41.5 49 L44 53 H20 Z" fill="#c86d2d"/>
+  <circle cx="32" cy="32" r="2.3" fill="#e0823d"/>
+</svg>

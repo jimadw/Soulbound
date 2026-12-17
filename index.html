@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soulbound — Dark Souls Trilogy Companion</title>
+  <meta name="description" content="100% static offline-ready Dark Souls I, II & III companion featuring The Archive, Boss Advisor, and Build Evaluator with automatic boss matchups.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="sb-backdrop">
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="brand-cluster">
+          <button type="button" class="brand-btn" data-mode="archive" aria-label="Soulbound Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="brand-icon" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="19" fill="none" stroke="#e0823d" stroke-width="5"/>
+                <circle cx="32" cy="32" r="15" fill="#0a0908" stroke="#c59b46" stroke-width="1.2" stroke-opacity="0.6"/>
+                <path d="M32 7 L35.8 20 L34 39 L32 56 L30 39 L28.2 20 Z" fill="#ede6da"/>
+                <path d="M20 22.5 Q32 19.2 44 22.5 L41.5 26.2 Q32 23.6 22.5 26.2 Z" fill="#c59b46"/>
+                <path d="M21 50 Q32 45 43 50 L45.5 54 H18.5 Z" fill="#c86d2d"/>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-title">Soulbound</span>
+              <span class="brand-sub">Dark Souls Trilogy</span>
+            </span>
+          </button>
+
+          <div class="game-switcher game-switcher-desktop" role="group" aria-label="Select Dark Souls game">
+            <button type="button" class="game-pill" data-game="ds1" aria-pressed="false" title="Dark Souls I (+ Artorias of the Abyss)">I</button>
+            <button type="button" class="game-pill" data-game="ds2" aria-pressed="false" title="Dark Souls II: Scholar of the First Sin (+ Three Crowns)">II</button>
+            <button type="button" class="game-pill is-active" data-game="ds3" aria-pressed="true" title="Dark Souls III (+ Ashes of Ariandel &amp; The Ringed City)">III</button>
+          </div>
+        </div>
+
+        <div class="nav-desktop-wrap">
+          <nav class="nav-segmented" aria-label="Primary application modes" role="tablist">
+            <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-mode="archive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Archive</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="bosses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Bosses</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="evaluator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <span>Evaluator</span>
+            </button>
+          </nav>
+
+          <div class="worlds-wrap">
+            <button type="button" id="worlds-trigger" class="worlds-trigger" aria-expanded="false" aria-controls="worlds-menu" aria-label="Switch companion world">
+              <span id="worlds-realm-label">Lothric</span>
+              <svg class="worlds-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="worlds-menu" class="worlds-menu" hidden role="menu" aria-label="Companion worlds">
+              <div class="worlds-menu-header">Companion Worlds</div>
+              <div id="worlds-menu-list" class="worlds-menu-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-controls">
+          <div class="game-switcher game-switcher-mobile" role="group" aria-label="Select Dark Souls game">
+            <button type="button" class="game-pill" data-game="ds1" aria-pressed="false">I</button>
+            <button type="button" class="game-pill" data-game="ds2" aria-pressed="false">II</button>
+            <button type="button" class="game-pill is-active" data-game="ds3" aria-pressed="true">III</button>
+          </div>
+          <span id="mobile-active-pill" class="mobile-active-pill">Archive</span>
+          <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden aria-label="Mobile navigation menu">
+        <div class="mobile-nav-list">
+          <button type="button" class="mobile-nav-btn is-active" data-mode="archive">
+            <span>The Trilogy Archive</span>
+            <span class="mobile-nav-tag">Archive</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="bosses">
+            <span>Boss Advisor &amp; Tactics</span>
+            <span class="mobile-nav-tag">Bosses</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="evaluator">
+            <span>Build Evaluator &amp; Matchups</span>
+            <span class="mobile-nav-tag">Evaluator</span>
+          </button>
+        </div>
+        <div class="mobile-worlds-section">
+          <div class="mobile-worlds-label">Companion Worlds</div>
+          <div id="mobile-worlds-list" class="worlds-menu-list"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="sb-app-root"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Soulbound — 100% Static Dark Souls Trilogy Companion</span>
+        <span id="footer-game-scope">Dark Souls III (+ Ashes of Ariandel &amp; The Ringed City) · Bundled Offline</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./data/ds1-bundle.js"></script>
+  <script src="./data/ds2-bundle.js"></script>
+  <script src="./data/ds3-bundle.js"></script>
+  <script src="./data/app-data.js"></script>
+  <script src="./js/engine-allocator.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/ui-select.js"></script>
+  <script src="./js/engine-evaluator.js"></script>
+  <script src="./js/engine-tactics.js"></script>
+  <script src="./js/view-archive.js"></script>
+  <script src="./js/view-bosses.js"></script>
+  <script src="./js/view-evaluator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
